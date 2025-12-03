@@ -1,0 +1,92 @@
+ENDPOINTS DE LA API
+
+---------------------
+ REGISTRO DE USUARIO
+---------------------
+
+Metodo: POST
+URL: http://localhost/NeusPhone-Api/api/register.php
+
+Descripcion: Registra un nuevo usuario en la plataforma.
+{
+"usuario": "usuario123",
+"password": "123456",
+"nombre": "Andrés",
+"apellidos": "Pérez",
+"celular": "3001234567"
+}
+
+Respuesta exitosa:
+{
+"status": "Todo salio bien",
+"message": "Usuario registrado correctamente"
+}
+
+Respuesta si faltan campos:
+{
+"status": "error",
+"message": "Todos los campos son obligatorios"
+}
+
+Respuesta si el usuario ya existe:
+{
+"status": "error",
+"message": "El nombre de usuario ya esta en uso"
+}
+
+------------------
+ LOGIN DE USUARIO
+------------------
+
+Metodo: POST
+URL: http://localhost/NeusPhone-Api/api/login.php
+
+Descripcion: Permite que un usuario registrado inicie sesion.
+{
+"usuario": "usuario123",
+"password": "123456"
+}
+
+Respuesta exitosa:
+{
+"status": "Todo salio bien",
+"message": "Autenticacion satisfactoria"
+}
+
+Respuesta si faltan campos:
+{
+"status": "error",
+"message": "Faltan datos"
+}
+
+Respuesta si las credenciales son incorrectas:
+{
+"status": "error",
+"message": "Error en la autenticación"
+}
+
+----------------------
+ Consulta de Usuarios
+----------------------
+
+Metodo GET
+URL: http://localhost/NeusPhone-Api/api/get_users.php
+
+Respuesta:
+{
+"status": "Todo salio bien",
+"data": [
+{
+"id": "1",
+"username": "Andres",
+"nombre": "Andres",
+"apellidos": "Rico",
+"celular": "3209643887"
+}
+]
+}
+
+
+
+
+

@@ -1,7 +1,7 @@
 <?php
 header("Content-Type: application/json");
 
-// Conexión
+// Conexion
 $conn = include("../config/database.php");
 
 // Intentar recibir JSON
@@ -37,13 +37,13 @@ $stmt->bind_param("sssss", $username, $hashed, $nombre, $apellidos, $celular);
 
 if ($stmt->execute()) {
     echo json_encode([
-        "status"  => "success",
+        "status"  => "Todo salio bien",
         "message" => "Usuario registrado correctamente"
     ]);
 } else {
     echo json_encode([
         "status"  => "error",
-        "message" => "El nombre de usuario ya está en uso"
+        "message" => "El nombre de usuario ya esta en uso"
     ]);
 }
 ?>

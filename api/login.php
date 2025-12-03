@@ -1,7 +1,7 @@
 <?php
 header("Content-Type: application/json");
 
-// Importar conexión
+// Importar conexion
 $conn = include("../config/database.php");
 
 // Intentar recibir JSON
@@ -35,7 +35,7 @@ $result = $stmt->get_result();
 if ($result->num_rows === 0) {
     echo json_encode([
         "status" => "error",
-        "message" => "Error en la autenticación"
+        "message" => "Error en la autenticacion"
     ]);
     exit;
 }
@@ -45,13 +45,13 @@ $user = $result->fetch_assoc();
 // Verificar contraseña
 if (password_verify($password, $user["password"])) {
     echo json_encode([
-        "status" => "success",
-        "message" => "Autenticación satisfactoria"
+        "status" => "Todo salio bien",
+        "message" => "Autenticacion satisfactoria"
     ]);
 } else {
     echo json_encode([
         "status" => "error",
-        "message" => "Error en la autenticación"
+        "message" => "Error en la autenticacion"
     ]);
 }
 ?>
